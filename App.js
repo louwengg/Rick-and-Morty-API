@@ -30,3 +30,20 @@ export default function App() {
     </View>
   );
 }
+
+useEffect(() => {
+  const fetchCharacters = async () => {
+    try {
+      const response = await fetch('https://rickandmortyapi.com/api/character');
+      const json = await response.json();
+      setCharacters(json.results);
+    } catch (error) {
+      console.log('Fetch error:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchCharacters();
+}, []);
+
