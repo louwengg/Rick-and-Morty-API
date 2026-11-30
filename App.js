@@ -47,3 +47,13 @@ useEffect(() => {
   fetchCharacters();
 }, []);
 
+return (
+  <ScrollView style={{ marginTop: 50, padding: 16 }}>
+    {characters.map((c) => (
+      <View key={c.id} style={{ marginBottom: 12 }}>
+        <Text>{c.name} - {c.species} ({c.status})</Text>
+      </View>
+    ))}
+  </ScrollView>
+);
+
